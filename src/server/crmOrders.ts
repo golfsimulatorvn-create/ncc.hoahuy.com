@@ -8,6 +8,8 @@ export type OrderRow = {
   id: number; code: string; orderDate: string; status: string; totalQty: number; receivedQty: number;
   expectedDeliveryDate: string | null; supplierConfirmedAt: string | null; supplierEtaDate: string | null;
   total?: number; priceChanged?: boolean;
+  /** Ten cac mat hang noi bang dau phay (CRM moi tra; CRM cu khong co khoa nay). */
+  itemSummary?: string;
   /** Tinh trang hoa don ca don (specs/099): CRM cu khong tra khoa nay. */
   invoiceState?: "NOT_RECEIVED" | "NONE" | "PARTIAL" | "FULL";
 };

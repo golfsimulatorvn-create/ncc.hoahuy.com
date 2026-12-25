@@ -64,7 +64,8 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
           <tbody>
             {shown.map((r) => (
               <tr key={r.id} className="border-t border-line">
-                <td className="p-3 font-semibold"><Link href={`/don-mua/${r.id}`}>{r.code}</Link>{r.priceChanged && <span className="chip ml-2 bg-warn-bg text-warn-fg">{t("priceChanged")}</span>}</td>
+                <td className="p-3 font-semibold"><Link href={`/don-mua/${r.id}`}>{r.code}</Link>{r.priceChanged && <span className="chip ml-2 bg-warn-bg text-warn-fg">{t("priceChanged")}</span>}
+                  {r.itemSummary && <div className="mt-0.5 max-w-[320px] truncate text-[12px] font-normal text-ink-muted" title={r.itemSummary}>{r.itemSummary}</div>}</td>
                 <td className="p-3">{fmtDate(r.orderDate, locale)}</td>
                 <td className="p-3">{fmtDate(r.expectedDeliveryDate, locale) || "—"}</td>
                 <td className="p-3">{fmtDate(r.supplierEtaDate, locale) || "—"}</td>
