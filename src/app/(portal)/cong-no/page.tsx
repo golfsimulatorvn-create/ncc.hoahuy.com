@@ -48,10 +48,17 @@ export default async function PayablesPage({ searchParams }: { searchParams: Pro
       {sp.err && <p role="alert" className="rounded-lg bg-danger-bg px-3 py-2 text-danger-fg">{t(`err.${sp.err}` as never)}</p>}
 
       {summary && (
-        <section className="grid gap-3 sm:grid-cols-3">
+        <section className="grid gap-3 sm:grid-cols-3 lg:grid-cols-4">
           <div className="card p-4"><div className="text-[12px] text-ink-muted">{t("balance")}</div><div className="text-[22px] font-bold tabular-nums">{money(summary.balance)}</div><div className="text-[12px] text-ink-muted">{t("asOf", { date: fmtDate(summary.asOf, locale) })}</div></div>
           <div className="card p-4"><div className="text-[12px] text-ink-muted">{t("overdue")}</div><div className="text-[22px] font-bold tabular-nums text-danger-fg">{money(summary.overdue)}</div></div>
           <div className="card p-4"><div className="text-[12px] text-ink-muted">{t("openInvoices")}</div><div className="text-[22px] font-bold tabular-nums">{summary.openInvoices}</div></div>
+          {summary.unbilledAmount !== undefined && (
+            <Link href="/don-mua?hd=thieu" className="card block p-4 hover:border-forest">
+              <div className="text-[12px] text-ink-muted">{t("unbilled")}</div>
+              <div className="text-[22px] font-bold tabular-nums text-warn-fg">{money(summary.unbilledAmount)}</div>
+              <div className="text-[12px] text-ink-muted">{t("unbilledHint", { count: summary.unbilledOrders ?? 0 })}</div>
+            </Link>
+          )}
         </section>
       )}
 
@@ -79,7 +86,7 @@ export default async function PayablesPage({ searchParams }: { searchParams: Pro
                 <td className="p-3 font-semibold">{i.docNo}{i.overdue && <span className="chip ml-2 bg-danger-bg text-danger-fg">{t("overdueTag")}</span>}</td>
                 <td className="p-3">{fmtDate(i.docDate, locale)}</td><td className="p-3">{fmtDate(i.dueDate, locale)}</td>
                 <td className="p-3 text-right tabular-nums">{money(i.amount)}</td><td className="p-3 text-right tabular-nums">{money(i.paidAmount)}</td>
-                <td className="p-3 text-right font-semibold tabular-nums">{money(i.remaining)}</td><td className="p-3">{i.purchaseOrderCode ?? "—"}</td>
+                <td className="p-3 text-right font-semibold tabular-nums">{money(i.remaining)}</td><td className="p-3">{i.purchaseOrderCode && i.purchaseOrderId ? <Link href={`/don-mua/${i.purchaseOrderId}`} className="font-semibold text-forest underline">{i.purchaseOrderCode}</Link> : (i.purchaseOrderCode ?? "—")}</td>
               </tr>
             ))}
             {items.length === 0 && <tr><td colSpan={7} className="p-6 text-center text-ink-muted">{t("empty")}</td></tr>}

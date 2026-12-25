@@ -3,10 +3,12 @@ import { crmCall } from "./crmClient";
 import { actorOf } from "./crmOrders";
 
 /** API Cong no cua CRM (specs/054, T084): chi doc tu so Ke toan da ghi so, chi Quan tri NCC. Doi chieu ky chi luu ghi nhan, khong sinh but toan. */
-export type PayableSummary = { balance: number; overdue: number; openInvoices: number; currency: string; asOf: string };
+export type PayableSummary = { balance: number; overdue: number; openInvoices: number; currency: string; asOf: string;
+  /** Hang da nhan chua co hoa don da ghi so (specs/099): CRM cu khong tra cac khoa nay. */
+  unbilledAmount?: number; unbilledOrders?: number };
 export type PayableItem = {
   id: number; docNo: string; docDate: string; dueDate: string; amount: number; paidAmount: number; remaining: number;
-  purchaseOrderCode: string | null; overdue: boolean; source: string;
+  purchaseOrderCode: string | null; purchaseOrderId?: number | null; overdue: boolean; source: string;
 };
 export type Statement = { from: string; to: string; opening: number; issued: number; paid: number; closing: number };
 export type Reconciliation = {

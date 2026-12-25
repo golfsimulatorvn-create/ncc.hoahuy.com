@@ -7,6 +7,8 @@
   "asOf": "截至 {date}",
   "overdue": "逾期",
   "openInvoices": "未结笔数",
+  "unbilled": "已收货、未开票",
+  "unbilledHint": "{count} 张订单 · 不含增值税 · 点击查看",
   "invoices": "发票与应付款项",
   "filter": "筛选款项",
   "filter_open": "未付清",

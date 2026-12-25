@@ -32,6 +32,7 @@ export default async function OrderDetailPage({ params, searchParams }: { params
     throw e;
   }
   const showPrice = o.lines.some((l) => l.unitPrice !== undefined);
+  const showInvoice = o.lines.some((l) => l.invoiceState !== undefined);
   const showCost = can(me.role, "costs.view") && o.lines.some((l) => l.inputPrice !== undefined || l.code);
   const canEditCost = showCost && can(me.role, "costs.edit");
   // NCC thu cap mac dinh theo ma (specs/068): danh sach de chon ngay tren dong (loi CRM -> chi hien ten dang gan).
@@ -40,6 +41,7 @@ export default async function OrderDetailPage({ params, searchParams }: { params
   const canConfirm = canWrite && o.status === "SENT";
   const changed = o.lines.filter((l) => l.priceChanged);
   const key = crypto.randomUUID();
+  const INVOICE_CHIP = { NOT_RECEIVED: "bg-done-bg text-done-fg", NONE: "bg-danger-bg text-danger-fg", PARTIAL: "bg-warn-bg text-warn-fg", FULL: "bg-ok-bg text-ok-fg" } as const;
   const money = (v: number) => fmtMoney(v, o.currency, locale);
 
   return (
@@ -70,6 +72,7 @@ export default async function OrderDetailPage({ params, searchParams }: { params
                 {showCost && <th className="p-3 font-semibold">{t("subVendor")}</th>}
                 <th className="p-3 text-right font-semibold">{t("qty")}</th>
                 <th className="p-3 text-right font-semibold">{t("receivedQty")}</th>
+                {showInvoice && <th className="p-3 font-semibold">{t("invoice")}</th>}
                 {showPrice && <th className="p-3 text-right font-semibold">{t("unitPrice")}</th>}
                 {showPrice && <th className="p-3 text-right font-semibold">{t("lineAmount")}</th>}
                 {showCost && <th className="p-3 text-right font-semibold">{t("inputPrice")}</th>}
@@ -89,6 +92,19 @@ export default async function OrderDetailPage({ params, searchParams }: { params
                   )}
                   <td className="p-3 text-right tabular-nums">{l.qty} {l.unit}</td>
                   <td className="p-3 text-right tabular-nums">{l.receivedQty}</td>
+                  {showInvoice && (
+                    <td className="min-w-[150px] p-3">
+                      {l.invoiceState && (
+                        <>
+                          <span className={`chip ${INVOICE_CHIP[l.invoiceState]}`}>{t(`invoiceState.${l.invoiceState}` as never)}</span>
+                          {(l.invoiceState === "PARTIAL" || l.invoiceState === "NONE") && l.receivedQty > 0 && (
+                            <div className="mt-1 text-[12px] text-ink-muted">{t("invoiceMissing", { qty: Math.max(0, l.receivedQty - (l.invoicedQty ?? 0)) })}</div>
+                          )}
+                          {l.invoiceNos && l.invoiceNos.length > 0 && <div className="mt-1 break-words text-[12px] text-ink-2">{l.invoiceNos.join(", ")}</div>}
+                        </>
+                      )}
+                    </td>
+                  )}
                   {showPrice && (
                     <td className="p-3 text-right tabular-nums">
                       {l.unitPrice !== undefined ? money(l.unitPrice) : ""}
