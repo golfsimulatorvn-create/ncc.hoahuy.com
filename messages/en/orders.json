@@ -68,5 +68,14 @@
   "costHint": "Input prices are saved separately, reused next time and never sent to Hoa Huy.",
   "subVendorNone": "— Not chosen —",
   "subVendorInactive": "{name} (inactive)",
-  "subVendorHint": "The sub-supplier chosen here applies to this item code on every purchase order and RFQ."
+  "subVendorHint": "The sub-supplier chosen here applies to this item code on every purchase order and RFQ.",
+  "invoice": "Invoice",
+  "invoiceState": {
+    "NOT_RECEIVED": "Not received yet",
+    "NONE": "No invoice recorded",
+    "PARTIAL": "Invoice incomplete",
+    "FULL": "Fully invoiced"
+  },
+  "invoiceMissing": "Invoice missing for {qty}",
+  "invoiceFilterMissing": "Missing invoices"
 }

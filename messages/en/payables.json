@@ -7,6 +7,8 @@
   "asOf": "As of {date}",
   "overdue": "Overdue",
   "openInvoices": "Open items",
+  "unbilled": "Received, not yet invoiced",
+  "unbilledHint": "{count} orders · excl. VAT · tap to view",
   "invoices": "Invoices and payables",
   "filter": "Filter items",
   "filter_open": "Outstanding",

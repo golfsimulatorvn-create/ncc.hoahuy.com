@@ -7,6 +7,8 @@
   "asOf": "Tính đến {date}",
   "overdue": "Quá hạn",
   "openInvoices": "Số khoản đang mở",
+  "unbilled": "Hàng đã nhận, chưa có hóa đơn",
+  "unbilledHint": "{count} đơn · chưa gồm VAT · bấm để xem",
   "invoices": "Hóa đơn và khoản phải trả",
   "filter": "Lọc khoản",
   "filter_open": "Còn nợ",

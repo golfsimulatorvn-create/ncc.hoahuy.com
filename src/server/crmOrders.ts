@@ -8,6 +8,8 @@ export type OrderRow = {
   id: number; code: string; orderDate: string; status: string; totalQty: number; receivedQty: number;
   expectedDeliveryDate: string | null; supplierConfirmedAt: string | null; supplierEtaDate: string | null;
   total?: number; priceChanged?: boolean;
+  /** Tinh trang hoa don ca don (specs/099): CRM cu khong tra khoa nay. */
+  invoiceState?: "NOT_RECEIVED" | "NONE" | "PARTIAL" | "FULL";
 };
 export type OrderLine = {
   id: number; code: string | null; name: string; unit: string; qty: number; receivedQty: number; remainingQty: number;
@@ -16,6 +18,8 @@ export type OrderLine = {
   /** NCC thu cap mac dinh cua ma (specs/068): luon co khoa voi vai tro xem duoc gia von, null = chua chon. */
   subVendorId?: number | null; subVendorName?: string | null;
   priceChanged?: { from: number; to: number; at: string } | null;
+  /** Hoa don Hoa Huy da ghi nhan (specs/099 phia CRM): CRM cu khong tra cac khoa nay. */
+  invoicedQty?: number; invoiceState?: "NOT_RECEIVED" | "NONE" | "PARTIAL" | "FULL"; invoiceNos?: string[];
 };
 export type OrderDetail = {
   id: number; code: string; orderDate: string; status: string; subVendorName: string | null; expectedDeliveryDate: string | null;
